@@ -1,0 +1,64 @@
+# Maintainer: local
+
+pkgname=wuwa-launcher
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Electron GUI manager for Wuthering Waves clients"
+arch=("x86_64" "aarch64")
+url="https://github.com/timetetng/wutheringwaves-cli-manager"
+license=("MIT")
+depends=("electron")
+makedepends=("nodejs")
+source=()
+sha256sums=()
+
+_appdir="/opt/${pkgname}"
+
+prepare() {
+  local project_root
+  local builddir
+  project_root="$(realpath "${startdir}/../..")"
+  builddir="${srcdir}/${pkgname}-${pkgver}"
+
+  rm -rf "${builddir}"
+  mkdir -p "${builddir}"
+
+  cp -a \
+    "${project_root}/package.json" \
+    "${project_root}/README.md" \
+    "${project_root}/src" \
+    "${builddir}/"
+
+  mkdir -p "${builddir}/packaging/arch"
+  cp -a \
+    "${project_root}/packaging/arch/wuwa-launcher.sh" \
+    "${project_root}/packaging/arch/wuwa-launcher.desktop" \
+    "${project_root}/packaging/arch/wuwa-launcher.svg" \
+    "${builddir}/packaging/arch/"
+}
+
+check() {
+  local builddir="${srcdir}/${pkgname}-${pkgver}"
+  cd "${builddir}"
+  node --check src/main/main.js
+  node --check src/main/preload.js
+  node --check src/main/manager.js
+  node --check src/main/configStore.js
+  node --check src/main/constants.js
+  node --check src/renderer/renderer.js
+}
+
+package() {
+  local builddir="${srcdir}/${pkgname}-${pkgver}"
+  cd "${builddir}"
+
+  install -d "${pkgdir}${_appdir}"
+  cp -a package.json src "${pkgdir}${_appdir}/"
+
+  install -Dm755 packaging/arch/wuwa-launcher.sh "${pkgdir}/usr/bin/wuwa-launcher"
+  install -Dm644 packaging/arch/wuwa-launcher.desktop \
+    "${pkgdir}/usr/share/applications/wuwa-launcher.desktop"
+  install -Dm644 packaging/arch/wuwa-launcher.svg \
+    "${pkgdir}/usr/share/icons/hicolor/scalable/apps/wuwa-launcher.svg"
+  install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+}

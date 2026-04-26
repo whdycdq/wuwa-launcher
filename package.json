@@ -1,0 +1,50 @@
+{
+  "name": "wuwa-launcher-manager",
+  "version": "0.1.0",
+  "description": "Electron GUI manager for Wuthering Waves clients, implemented with Node.js.",
+  "main": "src/main/main.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check src/main/main.js && node --check src/main/preload.js && node --check src/main/manager.js && node --check src/main/configStore.js && node --check src/main/constants.js && node --check src/renderer/renderer.js",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "keywords": [
+    "wuthering-waves",
+    "electron",
+    "launcher",
+    "manager"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^41.3.0",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "dev.wuwa.launcher.manager",
+    "productName": "Wuthering Waves Manager",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Game"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.utilities"
+    }
+  }
+}

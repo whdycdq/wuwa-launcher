@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wuthering Waves Manager</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">潮</div>
+          <h1>鸣潮助手</h1>
+        </div>
+        <nav class="nav">
+          <button class="nav-button active" title="主页">⌂</button>
+        </nav>
+        <div class="side-footer">
+          <button class="nav-button small" title="设置">⚙</button>
+        </div>
+      </aside>
+
+      <section class="content">
+        <header class="topbar">
+          <div>
+            <h2 id="viewTitle">主页</h2>
+            <div class="path-row">
+              <span class="label">游戏目录</span>
+              <span id="pathText" class="path-text">未选择</span>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <button id="stopTaskBtn" class="button danger stop-button" disabled>停止</button>
+            <button id="choosePathBtn" class="button">选择目录</button>
+            <button id="openFolderBtn" class="icon-button" title="打开目录">⌕</button>
+          </div>
+        </header>
+
+        <section id="overview" class="view active">
+          <div class="home-layout">
+            <section class="wall-panel">
+              <div class="wall-copy">
+                <span class="eyebrow">Wuthering Waves</span>
+                <h2>客户端管理</h2>
+                <p>下载、修复、预下载与多服务器切换。</p>
+              </div>
+            </section>
+
+            <aside class="profile-panel">
+              <div class="avatar">漂</div>
+              <div>
+                <strong id="serverText">未知</strong>
+                <span id="versionText">未知</span>
+              </div>
+              <div class="profile-grid">
+                <span>App ID</span>
+                <strong id="appIdText">未知</strong>
+                <span>状态</span>
+                <strong id="taskState">空闲</strong>
+              </div>
+            </aside>
+          </div>
+
+          <section class="panel">
+            <div class="panel-title">
+              <h2>任务进度</h2>
+              <span id="taskStateMirror">空闲</span>
+            </div>
+            <div class="progress">
+              <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <p id="progressText" class="muted">等待操作</p>
+          </section>
+
+          <div class="section-heading">
+            <h2>下载与修复</h2>
+          </div>
+          <div class="action-grid">
+            <article class="action">
+              <h2>完整下载</h2>
+              <p>从官方 launcher 清单下载纯净客户端。</p>
+              <select id="downloadServer">
+                <option value="cn">官服</option>
+                <option value="bilibili">Bilibili</option>
+                <option value="global">国际服</option>
+              </select>
+              <div class="mini-progress">
+                <div id="downloadProgressBar" class="mini-progress-bar"></div>
+              </div>
+              <p id="downloadProgressText" class="action-status">等待下载</p>
+              <button id="downloadBtn" class="button primary">开始下载</button>
+            </article>
+            <article class="action">
+              <h2>同步修复</h2>
+              <p>校验本地文件，自动下载缺失或损坏资源。</p>
+              <label class="check-row">
+                <input id="forceMd5Input" type="checkbox" checked />
+                <span>执行 MD5 强校验</span>
+              </label>
+              <div class="mini-progress">
+                <div id="syncProgressBar" class="mini-progress-bar"></div>
+              </div>
+              <p id="syncProgressText" class="action-status">等待修复</p>
+              <button id="syncBtn" class="button primary">同步修复</button>
+            </article>
+            <article class="action">
+              <h2>预下载</h2>
+              <p>下载开放的预更新资源并在维护后合并。</p>
+              <div class="mini-progress">
+                <div id="predownloadProgressBar" class="mini-progress-bar"></div>
+              </div>
+              <p id="predownloadProgressText" class="action-status">等待预下载</p>
+              <div class="split">
+                <button id="predownloadBtn" class="button">预下载</button>
+                <button id="applyPredownloadBtn" class="button danger">合并</button>
+              </div>
+            </article>
+            <article class="action">
+              <h2>修复 Linux 问题</h2>
+              <p>检查 KRSDKConfig.json，若 "KR_ChannelId" 不为 "205"，则修改为 "205"。</p>
+              <button id="repairLinuxBtn" class="button primary">执行修复</button>
+            </article>
+          </div>
+
+          <div class="section-heading">
+            <h2>服务器切换</h2>
+          </div>
+          <section class="panel">
+            <div class="panel-title">
+              <h2>快速切换服务器</h2>
+              <label class="check-row compact">
+                <input id="forceSyncInput" type="checkbox" />
+                <span>切换后强制同步</span>
+              </label>
+            </div>
+            <div class="server-buttons">
+              <button class="server-button" data-server="cn">官服</button>
+              <button class="server-button" data-server="bilibili">Bilibili</button>
+              <button class="server-button" data-server="global">国际服</button>
+            </div>
+          </section>
+
+          <div class="section-heading">
+            <h2>工具箱</h2>
+          </div>
+          <div class="action-grid">
+            <article class="action">
+              <h2>抽卡记录链接</h2>
+              <p>读取游戏日志中的唤取记录 URL。</p>
+              <label class="check-row">
+                <input id="openLogInput" type="checkbox" />
+                <span>提取后用浏览器打开</span>
+              </label>
+              <button id="extractLogBtn" class="button primary">提取链接</button>
+              <textarea id="logUrlOutput" readonly placeholder="链接会显示在这里"></textarea>
+            </article>
+            <article class="action">
+              <h2>启动配置</h2>
+              <p>定位 Windows 客户端入口，Linux 可添加到 Steam / Proton。</p>
+              <button id="revealExeBtn" class="button">定位客户端 EXE</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="log-panel">
+          <div class="panel-title">
+            <h2>日志</h2>
+            <button id="clearLogBtn" class="ghost-button">清空</button>
+          </div>
+          <div id="logList" class="log-list"></div>
+        </section>
+      </section>
+    </main>
+    <script src="./renderer.js"></script>
+  </body>
+</html>

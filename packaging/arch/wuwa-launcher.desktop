@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Wuthering Waves Manager
+Name[zh_CN]=鸣潮助手
+Comment=Manage Wuthering Waves clients
+Comment[zh_CN]=管理鸣潮客户端
+Exec=wuwa-launcher
+Icon=wuwa-launcher
+Terminal=false
+Categories=Game;
+StartupNotify=true
+StartupWMClass=Wuthering Waves Manager
